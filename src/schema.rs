@@ -77,17 +77,25 @@ impl Pattern {
         }
         // Here `\w` and `\d` are ASCII, as JSON Schema says, but in `regex` they include
         // every alphabet. A name such as José must not become a false alarm.
+        let pattern = self.0.as_str();
+        if text.is_ascii()
+            || !["\\w", "\\d", "\\s", "\\b"]
+                .iter()
+                .any(|c| pattern.contains(c))
+        {
+            return false;
+        }
+        // Part of `\w` but not of `[a-z]`, so that é does not pass as one of its letters.
+        let letter = if pattern.contains('_') { 'a' } else { '_' };
         let equivalent = |c: char| match c {
             c if c.is_ascii() => c,
-            c if c.is_alphabetic() => 'a',
+            c if c.is_alphabetic() => letter,
             c if c.is_numeric() => '0',
             c if c.is_whitespace() => ' ',
             c => c,
         };
-        !text.is_ascii()
-            && self
-                .0
-                .is_match(&text.chars().map(equivalent).collect::<String>())
+        self.0
+            .is_match(&text.chars().map(equivalent).collect::<String>())
     }
 }
 

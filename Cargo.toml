@@ -1,6 +1,6 @@
 [package]
 name = "counter-check"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2024"
 rust-version = "1.88"
 description = "A second, different check of requests that your HTTP endpoints have already accepted: JSON bodies, parameters and JWTs, derived from OpenAPI or JSON Schema"

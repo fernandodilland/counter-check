@@ -173,6 +173,24 @@ fn the_generators_reach_both_answers() {
 }
 
 #[test]
+fn patterns_beyond_ascii() {
+    for (pattern, text, good) in [
+        (r"^\w+$", "José", true),
+        (r"^[a-z]+\d$", "josé1", false),
+        (r"^\w+_\d$", "José_1", true),
+        (r"^\w+\s\w+$", "José\u{a0}Peña", true),
+        ("^a", "é", false),
+        ("0+", "𐹠", false),
+        ("^[ab]*$", "é", false),
+        ("é", "é", true),
+    ] {
+        let schema = json!({ "type": "string", "pattern": pattern });
+        let ours = against(&schema, &json!(text).to_string());
+        assert_eq!(ours.is_ok(), good, "{pattern} {text}");
+    }
+}
+
+#[test]
 fn rules() {
     let schema = json!({
         "type": "object",
