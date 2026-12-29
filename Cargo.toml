@@ -35,7 +35,7 @@ tower-service = { version = "0.3", optional = true }
 axum = "0.8"
 base64 = "0.22"
 bytes = "1"
-hmac = "0.12"
+hmac = "0.13"
 http-body = "1"
 jsonschema = { version = "0.68", default-features = false }
 proptest = "1"
